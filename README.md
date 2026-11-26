@@ -1,6 +1,6 @@
 # PLCnext Engineer Shortcut Manager
 
-A standalone Windows desktop utility for viewing, editing, validating, backing up, and printing keyboard shortcuts across **PLCnext Engineer**.
+A standalone Windows desktop utility for viewing, editing, validating, backing up, and printing keyboard shortcuts across **PLCnext Engineer** (`PLCNENG64.exe.***.config`) configuration files.
 
 ---
 
@@ -25,9 +25,9 @@ A standalone Windows desktop utility for viewing, editing, validating, backing u
   * Creates timestamped `.bak` backups (`<filename>.YYYYMMDD_HHMMSS.bak`) before writing changes to disk.
   * Includes a **Backup Manager** dialog to inspect, delete, or restore individual `.bak` files—or batch-restore all backups from the same save timestamp.
 * **Unsaved Draft Persistence & UAC Administrator Elevation**:
-  * Automatically caches unsaved edits so pending work is restored if you close the app or relaunch with Windows Administrator privileges to write to protected directories.
+  * Automatically caches unsaved edits so pending work is restored if you close the app or relaunch with Windows Administrator privileges to write to protected `Program Files` directories.
 * **Merged Cache Verification & Admin Launch**:
-  * Compares saved or restored shortcuts against merge file and prompts to launch PLCnext Engineer as Administrator so PLCnext Engineer can regenerate its merged cache.
+  * Compares saved or restored shortcuts against merge file and prompts to launch application as Administrator so PLCnext Engineer can regenerate its merged cache.
 * **Portable JSON Presets**:
   * Export all command shortcut mappings to a portable `.json` preset file and import them into another installation or PLCnext Engineer version.
 * **Print-Ready HTML Reports**:
@@ -42,15 +42,9 @@ A standalone Windows desktop utility for viewing, editing, validating, backing u
 ### 1. Launch the Application
 * Run the standalone executable (`PLCnextShortcutManager.exe`) 
 
-* *(Optional)* Pass a configuration directory path on startup:
-
-  ```bash
-  python plcnext_shortcut_manager.py "C:\Program Files\PHOENIX CONTACT\PLCnext Engineer <Version>"
-  ```
-
 ### 2. Open a PLCnext Engineer Directory
 1. Click **Open Directory...** in the top-right toolbar.
-2. Browse to your PLCnext Engineer installation or configuration folder containing installed files (for example, `C:\Program Files\PHOENIX CONTACT\PLCnext Engineer <Version>\`).
+2. Browse to your PLCnext Engineer installation or configuration folder (for example, `C:\Program Files\PHOENIX CONTACT\PLCnext Engineer <Version>\`).
 3. The app will parse all module configurations and populate the **Global** and module tabs.
 
 ### 3. Find and Edit Shortcuts
@@ -63,7 +57,7 @@ A standalone Windows desktop utility for viewing, editing, validating, backing u
 1. Open **💾 Save/Discard ▾** and select **Save Changes**.
 2. Confirm any collision or soft-notice prompts if present.
 3. If the configuration files reside in a protected directory (such as `Program Files`) and the app is not running elevated, click **Yes** when prompted to restart as **Administrator**—your unsaved edits will be restored automatically after UAC elevation so you can complete the save.
-4. If a the Merge file is present and differs from your newly saved shortcuts, click **Yes** on the prompt to automatically launch PLCnext Engineer as Administrator and rebuild its cache.
+4. If a `Merged` config file is present and differs from your newly saved shortcuts, click **Yes** on the prompt to launch `PLCNENG64.exe` as Administrator and rebuild its cache.
 
 ### 5. Manage Backups, Presets, Printouts & Themes
 * **Restore or Clean Up Backups**: Open **💾 Save/Discard ▾ → Manage Backups (.bak)...** to view timestamped backups, restore a single file or an entire save batch, or delete old `.bak` files.
